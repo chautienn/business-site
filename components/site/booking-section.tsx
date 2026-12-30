@@ -10,7 +10,7 @@ import { SectionHeading } from './section-heading'
 import { BookingCalendar, toIsoDate } from './booking-calender'
 
 const STEPS = ['Service', 'Specialist', 'Date & Time', 'Your Details'] as const
-const DAYS_AHEAD = 60
+const DAYS_AHEAD = 365
 
 export function BookingSection({ initialCategory }: { initialCategory?: string }) {
   const [step, setStep] = useState(0)

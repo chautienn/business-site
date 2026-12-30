@@ -20,7 +20,7 @@ export type BookingResult =
 
 const SALON_TIME_ZONE = 'America/New_York'
 const DAY_MS = 24 * 60 * 60 * 1000
-const MAX_DAYS_AHEAD = 60
+const MAX_DAYS_AHEAD = 365
 
 function clean(value: unknown, max: number) {
   return typeof value === 'string' ? value.trim().slice(0, max) : ''
@@ -83,7 +83,7 @@ function validate(raw: BookingInput): { data: BookingInput; appointmentAt: Date 
     return { error: 'Please choose a time in the future.' }
   }
   if (appointmentAt.getTime() - now > MAX_DAYS_AHEAD * DAY_MS) {
-    return { error: `Appointments can be booked up to ${MAX_DAYS_AHEAD} days ahead.` }
+    return { error: 'Appointments can be booked up to one year ahead.' }
   }
 
   const name = clean(raw.name, 100)
