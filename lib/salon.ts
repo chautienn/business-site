@@ -14,7 +14,7 @@ export const SALON = {
   mapEmbedUrl:
     'https://maps.google.com/maps?q=109%20Old%20Chapin%20Rd%2C%20Lexington%2C%20SC%2029072&z=16&output=embed',
   googleReviewUrl:
-    'https://www.google.com/maps/search/?api=1&query=Relax+Nails+Lexington+SC+reviews',
+    'https://www.google.com/maps/place/Relax+Nails/@33.9869708,-81.2488442,16z/data=!3m1!4b1!4m6!3m5!1s0x88f897a72f842441:0x30233fa30cd046c9!8m2!3d33.9869664!4d-81.2462746!16s%2Fg%2F11w3mszhl3',
   copyright: 'Copyright © Relax Nails of Lexington, SC',
 } as const
 
