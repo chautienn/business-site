@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), 'Cormorant Garamond', ui-serif, Georgia, serif;
+
+  --color-midnight: var(--midnight);
+  --color-champagne: var(--champagne);
+  --color-champagne-soft: var(--champagne-soft);
+  --color-cool-white: var(--cool-white);
+  --color-charcoal: var(--charcoal);
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  color-scheme: light;
+
+  --midnight: #132238;
+  --champagne: #e6d5b8;
+  --champagne-soft: #f3e9d8;
+  --cool-white: #f8fafc;
+  --charcoal: #1e242b;
+
+  --background: var(--cool-white);
+  --foreground: var(--charcoal);
+  --card: var(--cool-white);
+  --card-foreground: var(--charcoal);
+  --popover: var(--cool-white);
+  --popover-foreground: var(--charcoal);
+  --primary: var(--midnight);
+  --primary-foreground: var(--cool-white);
+  --secondary: var(--champagne-soft);
+  --secondary-foreground: var(--midnight);
+  --muted: var(--champagne-soft);
+  --muted-foreground: color-mix(in oklab, var(--charcoal) 70%, var(--cool-white));
+  --accent: var(--champagne);
+  --accent-foreground: var(--midnight);
+  --destructive: oklch(0.55 0.2 27);
+  --border: var(--champagne);
+  --input: var(--champagne);
+  --ring: var(--midnight);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+    overscroll-behavior-y: none;
+  }
+  body {
+    overscroll-behavior-y: none;
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: var(--champagne);
+    color: var(--midnight);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@utility input-field {
+  @apply min-h-12 w-full rounded-xl border border-champagne bg-card px-4 text-base text-foreground transition-colors outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/15;
+}
